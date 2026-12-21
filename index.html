@@ -15,7 +15,7 @@
 .hero{background:var(--navy);color:white;text-align:center;padding:48px 18px 34px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
 h1,h2{font-family:"Dancing Script",cursive;line-height:1.15}h1{font-size:clamp(3.2rem,12vw,5.5rem);margin:8px 0}h2{font-size:2.5rem;color:var(--navy);margin:38px 0 12px}
 .hero p{max-width:650px;margin:0 auto 22px}.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:13px 22px;cursor:pointer}
-.hero-visual{max-width:1000px;margin:30px auto 0;min-height:210px;border:1px solid #ffffff40;border-radius:22px;background:linear-gradient(135deg,#183b70,#0C2450 60%,#315c79);display:grid;place-items:center;padding:24px;color:#fff}
+.hero-visual{max-width:1000px;margin:30px auto 0;overflow:hidden;border:1px solid #ffffff40;border-radius:22px;background:#183b70}.hero-visual img{display:block;width:100%;max-height:480px;object-fit:cover}
 main{max-width:850px;margin:auto;padding:0 18px 54px}.price{background:white;border:3px solid var(--gold);border-radius:22px;padding:20px;text-align:center;margin:28px 0}.price strong{display:block;font-size:clamp(2rem,8vw,2.8rem);color:var(--navy)}.muted{color:#58677f}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0;list-style:none}.features li{background:white;border-radius:14px;padding:14px}.gallery-note{background:#fff;border-radius:16px;padding:18px;color:#58677f}
 form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px #0c245010}label{font-weight:700}input,select{width:100%;font:inherit;padding:12px;border:1px solid #aab4c5;border-radius:10px;background:white;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}#total{font-size:1.2rem;font-weight:700;color:var(--navy)}.small{font-size:.9rem}.contact{margin-top:28px;text-align:center}.contact a{color:var(--navy);font-weight:700}footer{text-align:center;background:var(--navy);color:#fff;padding:24px 18px}
@@ -27,7 +27,7 @@ form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-s
   <h1>Villa à louer</h1>
   <p>Offrez-vous une parenthèse de détente à Ndangane Campement, au bord de l’eau.</p>
   <a class="btn" href="#reserver">Demander une réservation</a>
-  <div class="hero-visual" role="img" aria-label="Emplacement réservé à la photo de la piscine">Piscine de la villa<br><span class="small">Ajoutez ici vos photos de la villa</span></div>
+  <div class="hero-visual"><img src="IMG-29261221-W0040.jpg" alt="Vue de la villa à Ndangane Campement"></div>
 </header>
 <main>
   <section class="price"><strong>60 000 FCFA</strong>par nuit et par chambre<br><span class="muted">(91,47 € à titre indicatif) · Petit déjeuner inclus</span></section>
@@ -38,7 +38,7 @@ form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-s
       <li>🛏️ 3 chambres climatisées</li><li>🛋️ Salon confortable</li><li>🏊 Piscine</li><li>🍽️ Cuisine équipée</li><li>🌊 Pieds dans l’eau</li><li>📍 À Ndangane Campement</li>
     </ul>
     <p>La villa se trouve non loin des restaurants. Une pension complète peut être organisée à votre demande.</p>
-    <div class="gallery-note">Les photos originales n’étaient pas incluses dans le code transmis. Elles pourront être ajoutées ici dès que tu pourras les fournir.</div>
+    <p class="gallery-note">Découvrez en photo la villa et son cadre à Ndangane Campement. D’autres photos pourront être ajoutées à cette galerie au fur et à mesure.</p>
   </section>
   <section id="reserver">
     <h2>Préparer votre séjour</h2>
