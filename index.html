@@ -18,7 +18,7 @@ h1,h2{font-family:"Dancing Script",cursive;line-height:1.15}h1{font-size:clamp(3
 .hero-visual{max-width:1000px;margin:30px auto 0;overflow:hidden;border:1px solid #ffffff40;border-radius:22px;background:#183b70}.hero-visual img{display:block;width:100%;max-height:480px;object-fit:cover}
 main{max-width:850px;margin:auto;padding:0 18px 54px}.price{background:white;border:3px solid var(--gold);border-radius:22px;padding:20px;text-align:center;margin:28px 0}.price strong{display:block;font-size:clamp(2rem,8vw,2.8rem);color:var(--navy)}.muted{color:#58677f}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0;list-style:none}.features li{background:white;border-radius:14px;padding:14px}.gallery-note{background:#fff;border-radius:16px;padding:18px;color:#58677f}.media-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 30px}.media-gallery img,.media-gallery video{display:block;width:100%;height:230px;object-fit:cover;border-radius:16px;background:#e8edf4}.media-gallery figure{margin:0;background:#fff;padding:8px;border-radius:18px;box-shadow:0 5px 20px #0c245010}.media-gallery figcaption{padding:8px 4px 3px;font-size:.9rem;font-weight:600;color:var(--navy)}
-form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px #0c245010}label{font-weight:700}input,select{width:100%;font:inherit;padding:12px;border:1px solid #aab4c5;border-radius:10px;background:white;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}#total{font-size:1.2rem;font-weight:700;color:var(--navy)}.small{font-size:.9rem}.contact{margin-top:28px;text-align:center}.contact a{color:var(--navy);font-weight:700}footer{text-align:center;background:var(--navy);color:#fff;padding:24px 18px}
+form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px #0c245010}label{font-weight:700}input,select{width:100%;font:inherit;padding:12px;border:1px solid #aab4c5;border-radius:10px;background:white;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}#total{font-size:1.2rem;font-weight:700;color:var(--navy)}.small{font-size:.9rem}.contact{margin-top:28px;text-align:center}.contact a{color:var(--navy);font-weight:700}.whatsapp-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#168A50;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 5px 18px #0004}.whatsapp-float:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.whatsapp-float .wa-icon{font-size:1.25rem;line-height:1}@media(max-width:480px){.whatsapp-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:12px 15px;font-size:.92rem}}footer{text-align:center;background:var(--navy);color:#fff;padding:24px 18px}
 </style>
 </head>
 <body>
@@ -60,15 +60,16 @@ form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-s
       </div>
       <div id="total" aria-live="polite">Estimation : —</div>
       <button class="btn" type="submit">Envoyer ma demande sur WhatsApp</button>
-      <p class="small muted">Tarif estimatif : 60 000 FCFA par chambre et par nuit. La réservation sera confirmée après échange avec le propriétaire.</p>
+      <p class="small muted">Tarif estimatif : 50 000 FCFA par chambre et par nuit. La réservation sera confirmée après échange avec le propriétaire.</p>
     </form>
   </section>
   <div class="contact"><p>Une question ? Contactez-nous directement.</p><a href="https://wa.me/221771346118" target="_blank" rel="noopener">WhatsApp : +221 77 134 61 18</a></div>
 </main>
+<a class="whatsapp-float" href="https://wa.me/221771346118?text=Bonjour%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20la%20villa%20%C3%A0%20Ndangane%20Campement." target="_blank" rel="noopener" aria-label="Contacter la villa sur WhatsApp"><span class="wa-icon" aria-hidden="true">◉</span><span>WhatsApp</span></a>
 <footer>Villa à louer · Ndangane Campement · Îles du Saloum</footer>
 <script>
 const form=document.getElementById('booking'),arrival=document.getElementById('arrival'),departure=document.getElementById('departure'),rooms=document.getElementById('rooms'),total=document.getElementById('total');
-const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*50000).toISOString().slice(0,10);arrival.min=localDate;departure.min=localDate;
+const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);arrival.min=localDate;departure.min=localDate;
 function nights(){if(!arrival.value||!departure.value)return 0;const a=new Date(arrival.value+'T00:00:00'),d=new Date(departure.value+'T00:00:00');return Math.round((d-a)/86400000)}
 function update(){const n=nights();const r=Number(rooms.value);total.textContent=n>0?'Estimation : '+(n*r*50000).toLocaleString('fr-FR')+' FCFA pour '+n+' nuit(s) et '+r+' chambre(s)': 'Estimation : choisissez des dates valides.';departure.min=arrival.value||localDate}
 [arrival,departure,rooms].forEach(el=>el.addEventListener('change',update));
