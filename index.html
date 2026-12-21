@@ -30,7 +30,7 @@ form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-s
   <div class="hero-visual"><img src="IMG-20261221-WA0040.jpg" alt="Vue de la villa à Ndangane Campement"></div>
 </header>
 <main>
-  <section class="price"><strong>60 000 FCFA</strong>par nuit et par chambre<br><span class="muted">(91,47 € à titre indicatif) · Petit déjeuner inclus</span></section>
+  <section class="price"><strong>50 000 FCFA</strong>par nuit et par chambre<br><span class="muted">(76,22 € à titre indicatif) · Petit déjeuner inclus</span></section>
   <section>
     <h2>La villa</h2>
     <p>Profitez d’un cadre agréable pour découvrir les îles du Saloum et vous détendre en famille ou entre amis.</p>
@@ -68,12 +68,12 @@ form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-s
 <footer>Villa à louer · Ndangane Campement · Îles du Saloum</footer>
 <script>
 const form=document.getElementById('booking'),arrival=document.getElementById('arrival'),departure=document.getElementById('departure'),rooms=document.getElementById('rooms'),total=document.getElementById('total');
-const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);arrival.min=localDate;departure.min=localDate;
+const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*50000).toISOString().slice(0,10);arrival.min=localDate;departure.min=localDate;
 function nights(){if(!arrival.value||!departure.value)return 0;const a=new Date(arrival.value+'T00:00:00'),d=new Date(departure.value+'T00:00:00');return Math.round((d-a)/86400000)}
-function update(){const n=nights();const r=Number(rooms.value);total.textContent=n>0?'Estimation : '+(n*r*60000).toLocaleString('fr-FR')+' FCFA pour '+n+' nuit(s) et '+r+' chambre(s)': 'Estimation : choisissez des dates valides.';departure.min=arrival.value||localDate}
+function update(){const n=nights();const r=Number(rooms.value);total.textContent=n>0?'Estimation : '+(n*r*50000).toLocaleString('fr-FR')+' FCFA pour '+n+' nuit(s) et '+r+' chambre(s)': 'Estimation : choisissez des dates valides.';departure.min=arrival.value||localDate}
 [arrival,departure,rooms].forEach(el=>el.addEventListener('change',update));
 arrival.addEventListener('change',()=>{if(departure.value&&departure.value<=arrival.value)departure.value='';update()});
-form.addEventListener('submit',e=>{e.preventDefault();const n=nights();if(n<1){alert('Veuillez choisir une date de départ postérieure à la date d’arrivée.');return}const r=Number(rooms.value),p=document.getElementById('people').value;const msg='Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.%0AArrivée : '+arrival.value+'%0ADépart : '+departure.value+'%0ANombre de nuits : '+n+'%0ANombre de chambres : '+r+'%0ANombre de personnes : '+p+'%0AEstimation : '+(n*r*60000).toLocaleString('fr-FR')+' FCFA.';window.open('https://wa.me/221771346118?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank','noopener')});
+form.addEventListener('submit',e=>{e.preventDefault();const n=nights();if(n<1){alert('Veuillez choisir une date de départ postérieure à la date d’arrivée.');return}const r=Number(rooms.value),p=document.getElementById('people').value;const msg='Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.%0AArrivée : '+arrival.value+'%0ADépart : '+departure.value+'%0ANombre de nuits : '+n+'%0ANombre de chambres : '+r+'%0ANombre de personnes : '+p+'%0AEstimation : '+(n*r*50000).toLocaleString('fr-FR')+' FCFA.';window.open('https://wa.me/221771346118?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank','noopener')});
 </script>
 </body>
 </html>
