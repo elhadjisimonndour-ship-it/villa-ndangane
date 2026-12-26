@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Villa Ndangane – Îles du Saloum",
+  "short_name": "Villa Ndangane",
+  "description": "Découvrez et contactez la villa à louer à Ndangane Campement.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b2148",
+  "icons": [
+    {
+      "src": "./icon-villa.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "travel",
+    "lifestyle"
+  ]
+}
