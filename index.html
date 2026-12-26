@@ -27,15 +27,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0C2450;--gold:#E8B93F;--cream:#FBF7EE;--ink:#172744}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Figtree,system-ui,sans-serif}
-.hero{background:var(--navy);color:white;text-align:center;padding:48px 18px 34px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
-h1,h2{font-family:"Dancing Script",cursive;line-height:1.15}h1{font-size:clamp(3.2rem,12vw,5.5rem);margin:8px 0}h2{font-size:2.5rem;color:var(--navy);margin:38px 0 12px}
-.hero p{max-width:650px;margin:0 auto 22px}.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:13px 22px;cursor:pointer}
-.hero-visual{max-width:1000px;margin:30px auto 0;overflow:hidden;border:1px solid #ffffff40;border-radius:22px;background:#183b70}.hero-visual img{display:block;width:100%;max-height:480px;object-fit:cover}
-main{max-width:850px;margin:auto;padding:0 18px 54px}.price{background:white;border:3px solid var(--gold);border-radius:22px;padding:20px;text-align:center;margin:28px 0}.price strong{display:block;font-size:clamp(2rem,8vw,2.8rem);color:var(--navy)}.muted{color:#58677f}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0;list-style:none}.features li{background:white;border-radius:14px;padding:14px}.gallery-note{background:#fff;border-radius:16px;padding:18px;color:#58677f}.media-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 30px}.media-gallery img,.media-gallery video{display:block;width:100%;height:230px;object-fit:cover;border-radius:16px;background:#e8edf4}.media-gallery figure{margin:0;background:#fff;padding:8px;border-radius:18px;box-shadow:0 5px 20px #0c245010}.media-gallery figcaption{padding:8px 4px 3px;font-size:.9rem;font-weight:600;color:var(--navy)}
-form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px #0c245010}label{font-weight:700}input,select{width:100%;font:inherit;padding:12px;border:1px solid #aab4c5;border-radius:10px;background:white;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}#total{font-size:1.2rem;font-weight:700;color:var(--navy)}.small{font-size:.9rem}.contact{margin-top:28px;text-align:center}.contact a{color:var(--navy);font-weight:700}.whatsapp-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#168A50;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 5px 18px #0004}.whatsapp-float:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.whatsapp-float .wa-icon{font-size:1.25rem;line-height:1}@media(max-width:480px){.whatsapp-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:12px 15px;font-size:.92rem}}footer{text-align:center;background:var(--navy);color:#fff;padding:24px 18px}
+:root{--navy:#0b2148;--gold:#e7b94a;--cream:#fbf8f1;--ink:#172744;--muted:#64748b;--line:#e7e3d9;--green:#168a50;--shadow:0 18px 55px rgba(11,33,72,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Figtree,system-ui,sans-serif}a{color:inherit}img,video{max-width:100%}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,33,72,.97);color:#fff;border-bottom:1px solid #ffffff20}.nav-wrap{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;line-height:1.2}.brand small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-top:4px}.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{color:#fff;text-decoration:none;font-size:.92rem;font-weight:600}.nav-links a:hover{color:var(--gold)}.nav-cta{background:var(--gold);color:var(--navy)!important;padding:9px 16px;border-radius:99px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,rgba(7,24,53,.94),rgba(11,33,72,.72) 55%,rgba(11,33,72,.24)),url('IMG-20261221-WA0040.jpg') center 48%/cover;color:white;min-height:600px;display:flex;align-items:center}.hero:after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,var(--cream));z-index:-1}.hero-inner{width:min(1180px,100%);margin:auto;padding:88px 24px 118px}.eyebrow{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1,h2,h3{font-family:"Dancing Script",Georgia,serif;line-height:1.12}h1{font-size:clamp(3.5rem,8vw,6.2rem);max-width:760px;margin:14px 0 18px;font-weight:700}.hero-copy{font-size:1.12rem;max-width:590px;color:#f5f4ef;margin:0 0 26px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;border:0;border-radius:99px;padding:14px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px #0003}.btn-outline{background:transparent;color:#fff;border:1px solid #ffffff90}.hero-note{margin-top:22px;color:#f5e8c8;font-size:.9rem}
+main{max-width:1180px;margin:auto;padding:0 22px 80px}.section{padding:48px 0}.section-head{max-width:720px;margin-bottom:24px}.kicker{font-size:.75rem;color:#987020;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h2{font-size:clamp(2.5rem,5vw,3.5rem);color:var(--navy);margin:7px 0 12px}h3{font-size:1.8rem;color:var(--navy);margin:0 0 8px}.lead{font-size:1.08rem;color:#4e5e75}
+.price-band{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center;margin-top:-42px;position:relative;z-index:3}.price-card,.included-card{background:#fff;border-radius:24px;padding:26px 30px;box-shadow:var(--shadow);border:1px solid #fff}.price-card{border-top:5px solid var(--gold)}.price-label{font-size:.82rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}.price-amount{font-size:clamp(2.5rem,5vw,3.5rem);font-weight:800;letter-spacing:-.05em;color:var(--navy);line-height:1.15;margin:7px 0}.price-detail{color:var(--muted);font-size:.92rem}.included-card{background:var(--navy);color:#fff}.included-card strong{display:block;color:var(--gold);font-size:1.08rem;margin-bottom:5px}.included-card p{margin:0;color:#e9edf5}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;list-style:none;margin:26px 0}.features li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;align-items:center;gap:12px;font-weight:700;min-height:82px}.feature-icon{width:42px;height:42px;flex:none;border-radius:13px;background:#f8edcf;display:grid;place-items:center;font-size:1.25rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.split-photo{width:100%;height:430px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}.check-list{list-style:none;padding:0;margin:18px 0}.check-list li{padding:8px 0 8px 30px;position:relative}.check-list li:before{content:"✓";position:absolute;left:0;color:#a47a20;font-weight:900}.note-box{background:#fff8e8;border:1px solid #f0dfb6;border-radius:18px;padding:18px 20px;margin-top:20px;color:#59471e}
+.gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px;margin-top:24px}.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:18px;background:#e8edf4}.gallery figure:first-child{grid-row:span 2}.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.gallery figure:hover img{transform:scale(1.04)}.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 13px;color:#fff;font-weight:700;background:linear-gradient(transparent,#0009)}
+.booking-section{background:var(--navy);color:#fff;border-radius:30px;padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}.booking-section h2{color:#fff}.booking-section .lead{color:#d9e2f1}.booking-form{display:grid;gap:14px;background:#fff;color:var(--ink);border-radius:22px;padding:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.booking-form label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}.booking-form input,.booking-form select,.booking-form textarea{width:100%;font:inherit;padding:12px 13px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:var(--navy)}.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{outline:3px solid #e7b94a55;border-color:#b48a2b}#total{font-size:1.15rem;font-weight:800;color:var(--navy);background:#f8f2e4;border-radius:12px;padding:13px}.form-small{font-size:.82rem;color:var(--muted);margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.info-card strong{display:block;color:var(--navy);margin-bottom:6px}.contact-strip{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#f7e8bd;border-radius:22px;padding:22px 26px;margin-top:38px}.contact-strip p{margin:0;color:#5a4a29}.contact-strip a{font-weight:800;color:var(--navy)}
+footer{background:#071a39;color:#dce5f3;padding:30px 22px;text-align:center}footer strong{color:var(--gold)}.whatsapp-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 24px #0004}.whatsapp-float:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:850px){.nav-links{gap:12px}.nav-links a:not(.nav-cta){display:none}.hero{min-height:540px}.price-band,.split,.booking-section{grid-template-columns:1fr}.price-band{margin-top:-28px}.split-photo{height:340px}.features{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}.gallery figure:first-child{grid-row:span 2}.gallery figure:last-child{grid-column:span 2}.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.nav-wrap{padding:11px 16px}.hero-inner{padding:68px 19px 100px}.hero{min-height:570px}h1{font-size:3.45rem}.hero-copy{font-size:1rem}main{padding:0 16px 60px}.section{padding:38px 0}.price-card,.included-card{padding:22px}.features{grid-template-columns:1fr 1fr;gap:9px}.features li{padding:12px;font-size:.88rem;gap:9px;min-height:76px}.feature-icon{width:34px;height:34px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:170px 150px 150px;gap:9px}.split-photo{height:280px}.booking-section{padding:23px 16px;border-radius:22px;gap:20px}.booking-form{padding:17px}.form-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.contact-strip{align-items:flex-start;flex-direction:column}.whatsapp-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:12px 15px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 
 <script type="application/ld+json">
@@ -63,60 +68,78 @@ form{display:grid;gap:12px;background:#fff;border-radius:20px;padding:20px;box-s
 </script>
 </head>
 <body>
-<header class="hero">
-  <div class="eyebrow">Îles du Saloum · Sénégal</div>
-  <h1>Villa avec piscine à louer à Ndangane</h1>
-  <p>Offrez-vous une parenthèse de détente à Ndangane Campement, au bord de l’eau.</p>
-  <p>À la recherche d’une location de villa à Ndangane ou d’un hébergement confortable dans les îles du Saloum ? Profitez de trois chambres climatisées, d’une piscine et d’une cuisine équipée pour votre séjour au Sénégal. Le petit déjeuner est inclus.</p>
-  <a class="btn" href="#reserver">Demander une réservation</a>
-  <div class="hero-visual"><img src="IMG-20261221-WA0040.jpg" alt="Vue de la villa à Ndangane Campement"></div>
-</header>
+<nav class="topbar" aria-label="Navigation principale"><div class="nav-wrap">
+<a class="brand" href="#" aria-label="Villa Ndangane, accueil">VILLA NDANGANE<small>Îles du Saloum · Sénégal</small></a>
+<div class="nav-links"><a href="#villa">La villa</a><a href="#galerie">Galerie</a><a href="#infos">Informations</a><a class="nav-cta" href="#reserver">Réserver</a></div>
+</div></nav>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">Une parenthèse au bord de l’eau</div>
+<h1>Votre séjour à Ndangane, au cœur des îles du Saloum</h1>
+<p class="hero-copy">Profitez d’une villa avec piscine, de trois chambres climatisées et d’un cadre paisible à Ndangane Campement. Le petit déjeuner est inclus.</p>
+<div class="hero-actions"><a class="btn" href="#reserver">Demander une réservation <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#galerie">Découvrir la villa</a></div>
+<p class="hero-note">50 000 FCFA par chambre et par nuit · Petit déjeuner inclus</p>
+</div></header>
 <main>
-  <section class="price"><strong>50 000 FCFA</strong>par nuit et par chambre<br><span class="muted">(76,22 € à titre indicatif) · Petit déjeuner inclus</span></section>
-  <section>
-    <h2>Votre hébergement à Ndangane Campement</h2>
-    <p>Profitez d’un cadre agréable pour découvrir les îles du Saloum et vous détendre entre adultes.</p>
-    <ul class="features">
-      <li>🛏️ 3 chambres climatisées</li><li>🛋️ Salon confortable</li><li>🏊 Piscine</li><li>🍽️ Cuisine équipée</li><li>🌊 Pieds dans l’eau</li><li>📍 À Ndangane Campement</li>
-    </ul>
-    <p>La villa se trouve non loin des restaurants. Une pension complète peut être organisée à votre demande.</p>
-    <p class="gallery-note">Découvrez la villa et son cadre à Ndangane Campement en images et en vidéo.</p>
-    <div class="media-gallery" aria-label="Galerie photos et vidéo de la villa">
-      <figure><img src="IMG-20261221-WA0037.jpg" alt="Photo de la villa à Ndangane Campement" loading="lazy"><figcaption>La villa</figcaption></figure>
-      <figure><img src="IMG-20261221-WA0039.jpg" alt="Cadre de la villa à Ndangane Campement" loading="lazy"><figcaption>Le cadre</figcaption></figure>
-      <figure><img src="IMG-20261221-WA0041.jpg" alt="Autre vue de la villa" loading="lazy"><figcaption>Un autre aperçu</figcaption></figure>
-      <figure><video controls playsinline preload="metadata"><source src="VID-20261221-WA0042.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video><figcaption>Découvrez la villa en vidéo</figcaption></figure>
-    </div>
-  </section>
-  <section id="reserver">
-    <h2>Préparer votre séjour</h2>
-    <p>Indiquez vos dates et le nombre de chambres pour calculer une estimation, puis envoyez votre demande sur WhatsApp.</p>
-    <form id="booking">
-      <div class="grid">
-        <div><label for="arrival">Date d’arrivée</label><input id="arrival" type="date" required></div>
-        <div><label for="departure">Date de départ</label><input id="departure" type="date" required></div>
-      </div>
-      <div class="grid">
-        <div><label for="rooms">Nombre de chambres</label><select id="rooms"><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option></select></div>
-        <div><label for="people">Nombre de personnes</label><input id="people" type="number" min="1" max="30" value="2" required></div>
-      </div>
-      <div id="total" aria-live="polite">Estimation : —</div>
-      <button class="btn" type="submit">Envoyer ma demande sur WhatsApp</button>
-      <p class="small muted">Tarif estimatif : 50 000 FCFA par chambre et par nuit. La réservation sera confirmée après échange avec le propriétaire.</p>
-    </form>
-  </section>
-  <div class="contact"><p>Une question ? Contactez-nous directement.</p><a href="https://wa.me/221771346118" target="_blank" rel="noopener">WhatsApp : +221 77 134 61 18</a></div>
+<section class="price-band" aria-label="Tarif et avantage">
+<div class="price-card"><div class="price-label">Tarif de séjour</div><div class="price-amount">50 000 FCFA</div><div class="price-detail">Par chambre et par nuit · Petit déjeuner inclus</div></div>
+<div class="included-card"><strong>Un séjour pour se détendre</strong><p>Trois chambres climatisées, une piscine, une cuisine équipée et la mer à proximité immédiate.</p></div>
+</section>
+<section class="section" id="villa"><div class="split"><div>
+<div class="kicker">La villa</div><h2>Le confort, les pieds dans l’eau</h2>
+<p class="lead">Installez-vous à Ndangane Campement pour profiter des îles du Saloum dans un cadre accueillant, entre détente et découvertes.</p>
+<ul class="check-list"><li>3 chambres climatisées</li><li>Salon et cuisine équipée</li><li>Piscine pour vos moments de détente</li><li>Situation au bord de l’eau</li><li>Restaurants à proximité</li></ul>
+<a class="btn" href="#reserver">Préparer mon séjour</a></div>
+<img class="split-photo" src="IMG-20261221-WA0041.jpg" alt="Vue de la villa à Ndangane Campement" loading="lazy"></div>
+<ul class="features" aria-label="Les points forts de la villa">
+<li><span class="feature-icon" aria-hidden="true">🛏️</span>3 chambres climatisées</li><li><span class="feature-icon" aria-hidden="true">🏊</span>Piscine</li><li><span class="feature-icon" aria-hidden="true">🍽️</span>Cuisine équipée</li><li><span class="feature-icon" aria-hidden="true">🛋️</span>Salon</li><li><span class="feature-icon" aria-hidden="true">🌊</span>Pieds dans l’eau</li><li><span class="feature-icon" aria-hidden="true">📍</span>Ndangane Campement</li>
+</ul></section>
+<section class="section" id="galerie"><div class="section-head"><div class="kicker">En images</div><h2>Découvrez votre prochain lieu de séjour</h2><p class="lead">Quelques aperçus de la villa et de son environnement à Ndangane Campement.</p></div>
+<div class="gallery" aria-label="Galerie photos et vidéo de la villa">
+<figure><img src="IMG-20261221-WA0040.jpg" alt="Vue principale de la villa à Ndangane" loading="lazy"><figcaption>La villa à Ndangane</figcaption></figure>
+<figure><img src="IMG-20261221-WA0037.jpg" alt="Espace de la villa à Ndangane Campement" loading="lazy"><figcaption>Les espaces de vie</figcaption></figure>
+<figure><img src="IMG-20261221-WA0039.jpg" alt="Autre vue de la propriété" loading="lazy"><figcaption>Le cadre du séjour</figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="IMG-20261221-WA0041.jpg"><source src="VID-20261221-WA0042.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la lecture vidéo.</video><figcaption>La villa en vidéo</figcaption></figure>
+</div></section>
+<section class="section" id="infos"><div class="section-head"><div class="kicker">Avant votre arrivée</div><h2>Informations utiles</h2><p class="lead">Pour préparer votre séjour en toute transparence, voici les conditions à connaître.</p></div>
+<div class="info-grid">
+<div class="info-card"><strong>Petit déjeuner</strong>Inclus dans le tarif de 50 000 FCFA par chambre et par nuit.</div>
+<div class="info-card"><strong>Pension complète</strong>Possible sur demande, à convenir avant votre séjour.</div>
+<div class="info-card"><strong>Électricité</strong>La consommation d’électricité est à la charge du client.</div>
+<div class="info-card"><strong>Accueil</strong>La villa n’accueille pas les enfants.</div>
+<div class="info-card"><strong>À proximité</strong>Des restaurants se trouvent à proximité de la villa.</div>
+<div class="info-card"><strong>Réservation</strong>La demande est confirmée après échange avec le propriétaire et vérification des disponibilités.</div>
+</div>
+<div class="note-box"><strong>À noter :</strong> le tarif affiché est par chambre et par nuit. Les éventuels services supplémentaires et les modalités du séjour sont à confirmer avant validation de la réservation.</div>
+</section>
+<section class="section" id="reserver"><div class="booking-section">
+<div><div class="kicker">Votre séjour commence ici</div><h2>Demander une réservation</h2><p class="lead">Indiquez vos dates et vos coordonnées. Votre demande sera préparée dans WhatsApp pour être envoyée au propriétaire.</p><p>Le montant affiché est une estimation calculée selon le nombre de chambres et de nuits. La disponibilité sera confirmée après échange.</p></div>
+<form class="booking-form" id="booking">
+<div class="form-grid"><div><label for="guest-name">Nom et prénom</label><input id="guest-name" type="text" autocomplete="name" placeholder="Votre nom" required></div><div><label for="guest-phone">Téléphone</label><input id="guest-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Votre numéro" required></div></div>
+<div class="form-grid"><div><label for="arrival">Date d’arrivée</label><input id="arrival" type="date" required></div><div><label for="departure">Date de départ</label><input id="departure" type="date" required></div></div>
+<div class="form-grid"><div><label for="rooms">Nombre de chambres</label><select id="rooms"><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option></select></div><div><label for="people">Nombre d’adultes</label><input id="people" type="number" min="1" value="2" required></div></div>
+<div><label for="message">Précisions (facultatif)</label><textarea id="message" rows="2" placeholder="Heure d’arrivée, demande de pension complète…"></textarea></div>
+<div id="total" aria-live="polite">Estimation : choisissez vos dates.</div>
+<button class="btn" type="submit">Envoyer ma demande sur WhatsApp →</button>
+<p class="form-small">Aucun paiement en ligne n’est demandé ici. La réservation n’est pas confirmée tant que le propriétaire n’a pas validé les disponibilités.</p>
+</form></div></section>
+<div class="contact-strip"><div><strong>Une question avant de réserver ?</strong><p>Échangez directement avec le propriétaire sur WhatsApp.</p></div><a class="btn" href="https://wa.me/221771346118?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20villa%20%C3%A0%20Ndangane%20Campement." target="_blank" rel="noopener">Contacter la villa</a></div>
 </main>
-<a class="whatsapp-float" href="https://wa.me/221771346118?text=Bonjour%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20la%20villa%20%C3%A0%20Ndangane%20Campement." target="_blank" rel="noopener" aria-label="Contacter la villa sur WhatsApp"><span class="wa-icon" aria-hidden="true">◉</span><span>WhatsApp</span></a>
-<footer>Villa à louer · Ndangane Campement · Îles du Saloum</footer>
+<a class="whatsapp-float" href="https://wa.me/221771346118?text=Bonjour%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20la%20villa%20%C3%A0%20Ndangane%20Campement." target="_blank" rel="noopener" aria-label="Contacter la villa sur WhatsApp"><span aria-hidden="true">◉</span><span>WhatsApp</span></a>
+<footer><strong>Villa à louer à Ndangane Campement</strong><br>Îles du Saloum · Sénégal</footer>
 <script>
-const form=document.getElementById('booking'),arrival=document.getElementById('arrival'),departure=document.getElementById('departure'),rooms=document.getElementById('rooms'),total=document.getElementById('total');
-const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);arrival.min=localDate;departure.min=localDate;
-function nights(){if(!arrival.value||!departure.value)return 0;const a=new Date(arrival.value+'T00:00:00'),d=new Date(departure.value+'T00:00:00');return Math.round((d-a)/86400000)}
-function update(){const n=nights();const r=Number(rooms.value);total.textContent=n>0?'Estimation : '+(n*r*50000).toLocaleString('fr-FR')+' FCFA pour '+n+' nuit(s) et '+r+' chambre(s)': 'Estimation : choisissez des dates valides.';departure.min=arrival.value||localDate}
-[arrival,departure,rooms].forEach(el=>el.addEventListener('change',update));
-arrival.addEventListener('change',()=>{if(departure.value&&departure.value<=arrival.value)departure.value='';update()});
-form.addEventListener('submit',e=>{e.preventDefault();const n=nights();if(n<1){alert('Veuillez choisir une date de départ postérieure à la date d’arrivée.');return}const r=Number(rooms.value),p=document.getElementById('people').value;const msg='Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.%0AArrivée : '+arrival.value+'%0ADépart : '+departure.value+'%0ANombre de nuits : '+n+'%0ANombre de chambres : '+r+'%0ANombre de personnes : '+p+'%0AEstimation : '+(n*r*50000).toLocaleString('fr-FR')+' FCFA.';window.open('https://wa.me/221771346118?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank','noopener')});
+const form=document.getElementById('booking');
+const arrival=document.getElementById('arrival');
+const departure=document.getElementById('departure');
+const rooms=document.getElementById('rooms');
+const total=document.getElementById('total');
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+arrival.min=localDate;departure.min=localDate;
+function nights(){if(!arrival.value||!departure.value)return 0;const a=new Date(arrival.value+'T00:00:00');const d=new Date(departure.value+'T00:00:00');return Math.round((d-a)/86400000);}
+function updateTotal(){const n=nights(),r=Number(rooms.value);total.textContent=n>0?'Estimation : '+(n*r*50000).toLocaleString('fr-FR')+' FCFA pour '+n+' nuit(s) et '+r+' chambre(s).':'Estimation : choisissez des dates valides.';departure.min=arrival.value||localDate;}
+arrival.addEventListener('change',()=>{if(departure.value&&departure.value<=arrival.value)departure.value='';updateTotal();});
+[departure,rooms].forEach(el=>el.addEventListener('change',updateTotal));
+form.addEventListener('submit',event=>{event.preventDefault();const n=nights();if(n<1){alert('La date de départ doit être postérieure à la date d’arrivée.');return;}const name=document.getElementById('guest-name').value.trim();const phone=document.getElementById('guest-phone').value.trim();const people=document.getElementById('people').value;const notes=document.getElementById('message').value.trim();const r=Number(rooms.value);const estimate=(n*r*50000).toLocaleString('fr-FR')+' FCFA';const lines=['Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.','Nom : '+name,'Téléphone : '+phone,'Arrivée : '+arrival.value,'Départ : '+departure.value,'Nombre de nuits : '+n,'Nombre de chambres : '+r,'Nombre d’adultes : '+people,'Estimation : '+estimate,'Petit déjeuner inclus.','Je souhaite confirmer les disponibilités et les modalités du séjour.',notes?'Précisions : '+notes:''].filter(Boolean);window.open('https://wa.me/221771346118?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
 </script>
 </body>
 </html>
