@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Réservez votre séjour dans une villa avec piscine à Ndangane Campement, au cœur des îles du Saloum au Sénégal : 3 chambres climatisées, cuisine équipée et petit déjeuner inclus.">
 <meta name="theme-color" content="#0C2450">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon-villa.svg">
+<link rel="apple-touch-icon" href="./icon-villa.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Villa Ndangane">
 <meta name="keywords" content="villa à louer Ndangane, location villa Ndangane Campement, hébergement îles du Saloum, villa avec piscine Sénégal, séjour Fatick Sénégal">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://elhadjisimonndour-ship-it.github.io/villa-ndangane/">
@@ -140,6 +146,15 @@ function updateTotal(){const n=nights(),r=Number(rooms.value);total.textContent=
 arrival.addEventListener('change',()=>{if(departure.value&&departure.value<=arrival.value)departure.value='';updateTotal();});
 [departure,rooms].forEach(el=>el.addEventListener('change',updateTotal));
 form.addEventListener('submit',event=>{event.preventDefault();const n=nights();if(n<1){alert('La date de départ doit être postérieure à la date d’arrivée.');return;}const name=document.getElementById('guest-name').value.trim();const phone=document.getElementById('guest-phone').value.trim();const people=document.getElementById('people').value;const notes=document.getElementById('message').value.trim();const r=Number(rooms.value);const estimate=(n*r*50000).toLocaleString('fr-FR')+' FCFA';const lines=['Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.','Nom : '+name,'Téléphone : '+phone,'Arrivée : '+arrival.value,'Départ : '+departure.value,'Nombre de nuits : '+n,'Nombre de chambres : '+r,'Nombre d’adultes : '+people,'Estimation : '+estimate,'Petit déjeuner inclus.','Je souhaite confirmer les disponibilités et les modalités du séjour.',notes?'Précisions : '+notes:''].filter(Boolean);window.open('https://wa.me/221771346118?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Installation hors ligne indisponible :", error);
+    });
+  });
+}
 </script>
 </body>
 </html>
