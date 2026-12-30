@@ -155,7 +155,35 @@ arrival.addEventListener('change',()=>{if(departure.value&&departure.value<=arri
 [departure,rooms].forEach(el=>el.addEventListener('change',updateTotal));
 const shareVillaButton=document.getElementById('shareVilla');
 shareVillaButton?.addEventListener('click',async()=>{const data={title:'Villa Ndangane',text:'Découvrez la villa à Ndangane Campement.',url:window.location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);shareVillaButton.textContent='Lien copié ✓';}else window.prompt('Copiez le lien de la villa :',data.url);}catch(error){if(error.name!=='AbortError')window.prompt('Copiez le lien de la villa :',data.url);}});
-form.addEventListener('submit',event=>{event.preventDefault();const n=nights();if(arrival.value<localDate){alert('La date d’arrivée ne peut pas être dans le passé.');return;}if(n<1){alert('La date de départ doit être postérieure à la date d’arrivée.');return;}if(Number(document.getElementById('people').value)<1){alert('Indiquez au moins un adulte.');return;}const name=document.getElementById('guest-name').value.trim();const phone=document.getElementById('guest-phone').value.trim();const people=document.getElementById('people').value;const notes=document.getElementById('message').value.trim();const r=Number(rooms.value);const estimate=(n*r*50000).toLocaleString('fr-FR')+' FCFA';const lines=['Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.','Nom : '+name,'Téléphone : '+phone,'Arrivée : '+arrival.value,'Départ : '+departure.value,'Nombre de nuits : '+n,'Nombre de chambres : '+r,'Nombre d’adultes : '+people,'Estimation : '+estimate,'Petit déjeuner inclus.','Je souhaite confirmer les disponibilités et les modalités du séjour.',notes?'Précisions : '+notes:''].filter(Boolean);window.open('https://wa.me/221771346118?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const n=nights();
+ if(arrival.value<localDate){alert('La date d’arrivée ne peut pas être dans le passé.');return;}
+ if(n<1){alert('La date de départ doit être postérieure à la date d’arrivée.');return;}
+ if(Number(document.getElementById('people').value)<1){alert('Indiquez au moins un adulte.');return;}
+ const name=document.getElementById('guest-name').value.trim();
+ const phone=document.getElementById('guest-phone').value.trim();
+ const people=document.getElementById('people').value;
+ const notes=document.getElementById('message').value.trim();
+ const r=Number(rooms.value);
+ const amount=n*r*50000;
+ const estimate=amount.toLocaleString('fr-FR')+' FCFA';
+ const waWindow=window.open('about:blank','_blank');
+ let reference='';
+ let saved=false;
+ try{
+   const response=await [object Promise];
+   const result=await response.json();
+   if(!response.ok||!result.ok)throw new Error(result.error||"Enregistrement impossible");
+   reference=result.reference||"";saved=true;
+ }catch(error){console.error("Villa booking save failed",error);}
+ const lines=['Bonjour, je souhaite demander une réservation à la villa de Ndangane Campement.',reference?'Référence site : '+reference:'','Nom : '+name,'Téléphone : '+phone,'Arrivée : '+arrival.value,'Départ : '+departure.value,'Nombre de nuits : '+n,'Nombre de chambres : '+r,'Nombre d’adultes : '+people,'Estimation : '+estimate,'Petit déjeuner inclus.','Je souhaite confirmer les disponibilités et les modalités du séjour.',notes?'Précisions : '+notes:''].filter(Boolean);
+ const url='https://wa.me/221771346118?text='+encodeURIComponent(lines.join('\\n'));
+ const status=document.getElementById('booking-status')||document.createElement('p');
+ status.id='booking-status';status.setAttribute('role','status');status.textContent=saved?'Demande enregistrée ('+reference+'). Envoyez le message WhatsApp pour confirmer.':'Enregistrement administratif indisponible : votre demande peut tout de même être envoyée sur WhatsApp.';
+ if(!status.isConnected)form.after(status);
+ if(waWindow)waWindow.location.href=url;else window.location.href=url;
+});
 </script>
 <script>
 if ("serviceWorker" in navigator) {
